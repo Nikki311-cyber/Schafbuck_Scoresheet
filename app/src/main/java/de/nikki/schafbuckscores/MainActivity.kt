@@ -72,6 +72,9 @@ import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.text.style.TextDecoration
 
 const val SAVE_PREFS_NAME = "schafbuck_save"
 const val SAVE_KEY_GAME = "current_game"
@@ -741,6 +744,20 @@ fun RulesScreen(
                 RulesText("Nach der letzten Runde wird abgerechnet. Die Platzierung richtet sich nach den echten Gesamtpunkten. Für die Geldabrechnung werden die Punkte kaufmännisch auf Zehner gerundet, z. B. 314 auf 310 und 185 auf 190.")
                 RulesText("Der Letzte zahlt an den Ersten, der Vorletzte an den Zweiten und so weiter. Bei ungerader Spielerzahl ist der mittlere Spieler gerettet und zahlt nichts.")
                 RulesText("10 Punkte Unterschied entsprechen 0,50 €.")
+
+                RulesHeading("Datenschutz")
+                RulesText("Die App speichert Spielernamen und Punkte nur lokal auf diesem Gerät. Es werden keine Daten erhoben oder weitergegeben, es gibt keine Werbung und kein Tracking.")
+
+                val uriHandler = LocalUriHandler.current
+                Text(
+                    text = "Datenschutzerklärung öffnen",
+                    color = AppPrimary,
+                    fontSize = 18.sp,
+                    textDecoration = TextDecoration.Underline,
+                    modifier = Modifier
+                        .clickable { uriHandler.openUri("https://sites.google.com/view/schafbuckscores-datenschutz") }
+                        .padding(vertical = 8.dp)
+                )
             }
 
             Spacer(modifier = Modifier.height(12.dp))
